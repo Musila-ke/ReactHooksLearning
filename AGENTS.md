@@ -1,3 +1,3 @@
-# Expo HAS CHANGED
+# Vite + React
 
-Read the exact versioned docs at https://docs.expo.dev/versions/v56.0.0/ before writing any code.
+This is a standard Vite + React app. Run `npm run dev` to start the dev server.
