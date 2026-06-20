@@ -113,7 +113,65 @@ body {
   background: #f0f0f0;
 }
 
+/* ── useReducer demo (todo list) ── */
+
+.todo-list {
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.todo-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.btn-small {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #ccc;
+  font-size: 14px;
+}
+
+.btn-small:hover {
+  color: #e00;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.empty-state {
+  margin-top: 24px;
+  font-size: 14px;
+  color: #999;
+}
+
 /* ── Hints ── */
+
+.layout-box {
+  background: #0070f3;
+  color: #fff;
+  border-radius: 8px;
+  transition: padding 0.2s;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
 
 .hint {
   margin-top: 12px;
