@@ -1,19 +1,31 @@
+// useReducer — state management with predictable state transitions.
+//
+// Unlike useState (which is ideal for independent values), useReducer shines when:
+//   - State logic involves multiple sub-values that depend on each other
+//   - The next state depends on the previous state in complex ways
+//   - You want the logic extractable (reducer is a pure function — test it in isolation)
+//
+// Pattern: dispatch(action) → reducer(state, action) → new state
+// Same state + same action always produces the same result (pure function).
+
 import { useReducer, useState } from "react";
 
 type Todo = { id: number; text: string; done: boolean };
 
+// Every possible state transition is described as an action type.
+// This makes it impossible to accidentally mutate state — the reducer
+// always returns a new array.
 type Action =
   | { type: "add"; text: string }
   | { type: "toggle"; id: number }
   | { type: "delete"; id: number };
 
+// The reducer is a pure function: (current state, action) → next state.
+// No side effects, no async — just compute the next state.
 function reducer(todos: Todo[], action: Action): Todo[] {
   switch (action.type) {
     case "add":
-      return [
-        ...todos,
-        { id: Date.now(), text: action.text, done: false },
-      ];
+      return [...todos, { id: Date.now(), text: action.text, done: false }];
     case "toggle":
       return todos.map((t) =>
         t.id === action.id ? { ...t, done: !t.done } : t,
@@ -29,9 +41,7 @@ export default function UseReducerDemo() {
 
   return (
     <div className="container">
-      <code className="label">
-        useReducer — complex state logic
-      </code>
+      <code className="label">useReducer — complex state logic</code>
 
       <p className="hint">
         A <strong>reducer</strong> takes the current state + an action, and

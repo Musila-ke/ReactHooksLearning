@@ -1,3 +1,18 @@
+// useLayoutEffect — fires synchronously AFTER React commits DOM changes
+// but BEFORE the browser paints.
+//
+// This is the key difference from useEffect:
+//   useEffect        → fire after paint          (no visual delay, but user sees flash)
+//   useLayoutEffect  → fire before paint         (blocks paint, no flash)
+//
+// Use useLayoutEffect when you need to:
+//   - Measure DOM nodes (getBoundingClientRect, offsetHeight, scrollWidth)
+//   - Apply synchronous DOM mutations before the user sees anything
+//   - Animate from a measured value on mount
+//
+// For most other side effects, useEffect is the right choice — useLayoutEffect
+// blocks the browser from painting, so overusing it makes your app feel slow.
+
 import { useState, useLayoutEffect, useRef } from "react";
 
 export default function UseLayoutEffectDemo() {
@@ -5,9 +20,9 @@ export default function UseLayoutEffectDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
 
-  // useLayoutEffect fires AFTER React commits DOM changes but BEFORE the
-  // browser paints. This lets us read layout and apply synchronous mutations
-  // without a visible flicker.
+  // This reads the DOM and updates state before the browser paints.
+  // If this were useEffect, the measured height would appear one frame late,
+  // causing a visible flash.
   useLayoutEffect(() => {
     setHeight(ref.current?.getBoundingClientRect().height ?? 0);
   }, [expanded]);

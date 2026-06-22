@@ -1,3 +1,5 @@
+/* ── Reset ── */
+/* Strip default browser margins/padding so layout is consistent across browsers. */
 * {
   margin: 0;
   padding: 0;
@@ -10,12 +12,13 @@ body {
 }
 
 /* ── Navigation ── */
-
+/* Horizontal nav bar at the top — each button switches the active hook demo. */
 .nav {
   display: flex;
   gap: 8px;
   padding: 16px 24px;
   border-bottom: 1px solid #eee;
+  flex-wrap: wrap; /* allow wrapping on narrow screens */
 }
 
 .nav-btn {
@@ -25,12 +28,14 @@ body {
   border-radius: 6px;
   background: #fff;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 .nav-btn:hover {
   background: #f5f5f5;
 }
 
+/* Active nav button gets the accent color to indicate the current page. */
 .nav-btn.active {
   background: #0070f3;
   color: #fff;
@@ -38,12 +43,13 @@ body {
 }
 
 /* ── Shared layout ── */
-
+/* Each demo sits inside a centered container with consistent padding. */
 .container {
   padding: 64px 24px;
   max-width: 480px;
 }
 
+/* Monospace label at the top of each demo showing the hook signature. */
 .label {
   display: block;
   font-family: "SF Mono", Monaco, "Cascadia Code", "Courier New", monospace;
@@ -57,8 +63,8 @@ body {
   margin-bottom: 12px;
 }
 
-/* ── useState demo ── */
-
+/* ── Form elements ── */
+/* Shared input style used across multiple demos (useState, useReducer, useMemo). */
 .input {
   display: block;
   width: 100%;
@@ -73,33 +79,17 @@ body {
   color: #999;
 }
 
+/* Disabled state — used by useActionState while the async action is pending. */
+.input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
 .output {
   font-size: 15px;
 }
 
-/* ── useEffect demo ── */
-
-/* (reuses .btn, .output, .section-title) */
-
-/* ── useRef demo (stopwatch) ── */
-
-.stopwatch {
-  font-size: 48px;
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 16px;
-}
-
-.ms {
-  font-size: 32px;
-}
-
-.row {
-  display: flex;
-  gap: 8px;
-}
-
-/* ── Shared button ── */
-
+/* ── Buttons ── */
 .btn {
   padding: 8px 20px;
   font-size: 14px;
@@ -107,14 +97,38 @@ body {
   border-radius: 6px;
   background: #fafafa;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 .btn:hover {
   background: #f0f0f0;
 }
 
-/* ── useReducer demo (todo list) ── */
+/* Disabled button — typically while an action is in flight. */
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 
+/* ── Layout utilities ── */
+/* Horizontal flex row — used for button groups and input+button combos. */
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── useRef: Stopwatch ── */
+.stopwatch {
+  font-size: 48px;
+  font-variant-numeric: tabular-nums; /* monospaced numbers — prevents width jitter as digits change */
+  margin-bottom: 16px;
+}
+
+.ms {
+  font-size: 32px;
+}
+
+/* ── useReducer: Todo list ── */
 .todo-list {
   list-style: none;
 }
@@ -134,6 +148,7 @@ body {
   cursor: pointer;
 }
 
+/* Completed todo — strikethrough + muted colour for visual distinction. */
 .done {
   text-decoration: line-through;
   color: #999;
@@ -145,25 +160,22 @@ body {
   cursor: pointer;
   color: #ccc;
   font-size: 14px;
+  transition: color 0.15s;
 }
 
 .btn-small:hover {
   color: #e00;
 }
 
-.btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
+/* ── Empty state ── */
+/* Shown when a list has no items yet (todos, filtered results). */
 .empty-state {
   margin-top: 24px;
   font-size: 14px;
   color: #999;
 }
 
-/* ── Hints ── */
-
+/* ── useLayoutEffect: Measured box ── */
 .layout-box {
   background: #0070f3;
   color: #fff;
@@ -173,8 +185,11 @@ body {
   font-size: 14px;
 }
 
+/* ── Hints / secondary text ── */
+/* Used for explanatory text below demos. Small, muted, doesn't compete with primary content. */
 .hint {
   margin-top: 12px;
   font-size: 13px;
   color: #888;
+  line-height: 1.5;
 }
